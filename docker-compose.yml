@@ -11,6 +11,7 @@
       - ./reverse-proxy/conf.d:/etc/nginx/conf.d
       - ./reverse-proxy/certs:/etc/nginx/certs:ro
       - ./reverse-proxy/logs:/var/log/nginx
+      - ./reverse-proxy/template-vars:/etc/nginx/templates/10-variables.conf.template:ro
     ports:
       - "80:80"
       - "443:443"
