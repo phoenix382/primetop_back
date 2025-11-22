@@ -26,6 +26,19 @@ jobs:
         run: |
           git pull origin production
 
+      - name: Check SSL sertificates
+        run: |
+          CERT_DIR="reverse-proxy/certs"
+          FULLCHAIN="$CERT_DIR/fullchain.pem"
+          PRIVKEY="$CERT_DIR/privkey.pem"
+
+          if [ ! -f "$FULLCHAIN" ] || [ ! -f "$PRIVKEY" ]; then
+            echo "SSL certificates missing. Generating new self-signed pair..."
+            make generate_sertificate
+          else
+            echo "SSL certificates OK."
+          fi
+
       - name: Build and deploy
         run: |
           # Всегда пересобираем контейнеры - при правильной настройке кэширования
