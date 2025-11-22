@@ -1,0 +1,10 @@
+
+map $BACKEND_HOST $effective_backend_host {
+    default $BACKEND_HOST;
+    ''      backend;
+}
+
+map $BACKEND_PORT $effective_backend_port {
+    default $BACKEND_PORT;
+    ''      8080;
+}

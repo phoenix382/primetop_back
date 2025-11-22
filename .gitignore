@@ -1,0 +1,7 @@
+
+reverse-proxy/certs/*
+!reverse-proxy/certs/.gitkeep
+!reverse-proxy/certs/README.md
+
+reverse-proxy/logs/*
+!reverse-proxy/logs/.gitkeep
