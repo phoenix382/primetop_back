@@ -1,0 +1,42 @@
+name: Deploy backend
+
+on:
+  push:
+    branches: [ production ]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual deploy'
+        required: false
+        default: 'Manual trigger'
+
+env:
+  # Во избежание непредвиденных сюрпризов имя проекта укажем явно
+  # иначе docker сам бы нагенерил по папке
+  PROJECT_NAME: primetop-backend
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Pull latest changes
+        run: |
+          git pull origin production
+
+      - name: Build and deploy
+        run: |
+          # Всегда пересобираем контейнеры - при правильной настройке кэширования
+          # если пересобирать ничего не нужно, то +- не влияет на время выполнения 
+          docker compose -p $PROJECT_NAME build
+
+          # Запуск (по идее так на время сборки ничего не рухнет)
+          docker compose -p $PROJECT_NAME up -d --remove-orphans --force-recreate
+
+      - name: Verify deployment
+        run: |
+          sleep 20
+          docker compose -p $PROJECT_NAME ps
+          docker compose -p $PROJECT_NAME logs --tail=30
