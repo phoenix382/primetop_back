@@ -8,3 +8,6 @@ reverse-proxy/certs/*
 
 reverse-proxy/logs/*
 !reverse-proxy/logs/.gitkeep
+
+.env
+!.env.example
